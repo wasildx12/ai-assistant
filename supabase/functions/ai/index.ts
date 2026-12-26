@@ -23,10 +23,13 @@ Deno.serve(async (req) => {
     parts: typeof m.content === 'string' ? [{ text: m.content }] : m.content.map((c: any) =>
       c.type === 'image' ? { inlineData: { mimeType: c.source.media_type, data: c.source.data } } : { text: c.text }),
   }));
+  const geminiApiKey = Deno.env.get('GEMINI_API_KEY') ?? Deno.env.get('gemini');
+  if (!geminiApiKey) return reply({ error: 'Set GEMINI_API_KEY in Supabase Edge Function Secrets.' }, 500);
+
   const model = Deno.env.get('AI_MODEL') ?? 'gemini-3.8-flash';
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-goog-api-key': Deno.env.get('GEMINI_API_KEY')! },
+    headers: { 'content-type': 'application/json', 'x-goog-api-key': geminiApiKey },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: system }] },
       contents,
