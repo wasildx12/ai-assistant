@@ -3,16 +3,14 @@
 You need: a free Supabase account, a Google account, a Gemini API key (free tier available) and Node.js 20+.
 
 ## 1. Supabase project
-1. Create a project at supabase.com.
-2. Project Settings > API Keys: copy the publishable (or anon) key. Copy the project URL too.
-3. Paste both into `public/config.js`.
+The StudyMate project has been created in Supabase. Its URL and publishable key are configured in `public/config.js`.
 
 ## 2. AI assistant
 1. Get a key at https://aistudio.google.com/apikey.
 2. In this folder run:
 
        npx supabase login
-       npx supabase link --project-ref YOUR-PROJECT-REF
+       npx supabase link --project-ref vsdnrfbepueifsvgazfs
        npx supabase secrets set GEMINI_API_KEY=your-key
        npx supabase functions deploy ai
 
@@ -31,7 +29,7 @@ In Supabase > Authentication > URL Configuration:
 2. Fill in Branding (app name, support email). Under Audience choose External, and publish the app when ready (while in Testing, only added test users can sign in).
 3. Clients > Create client > **Web application**.
    - Authorized JavaScript origins: your Netlify address (no trailing slash) and `http://localhost:3000`
-   - Authorized redirect URI: `https://YOUR-PROJECT-REF.supabase.co/auth/v1/callback`
+   - Authorized redirect URI: `https://vsdnrfbepueifsvgazfs.supabase.co/auth/v1/callback`
 4. Copy the Client ID and Client Secret.
 5. Supabase > Authentication > Sign In / Providers > Google: enable, paste both, save.
 
